@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinite clipps - AI Video Clipping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>✿ Infinite clipps</h2>
+  <span>● AI ACTIVE</span>
+</header>
+
+<section class="hero">
+  <p>20.000+ MEMBER</p>
+  <h1>Video panjang jadi <span>puluhan klip.</span></h1>
+  <p>Kamu cuma klik. AI membantu mencari momen terbaik.</p>
+  <a href="#workspace" class="btn">Mulai Sekarang →</a>
+</section>
+
+<section id="workspace">
+  <h2>AI Video Workspace</h2>
+
+  <div class="card">
+    <h3>1. Gemini API Key</h3>
+    <a href="https://aistudio.google.com/app/apikey" target="_blank">
+      Buat API Key Gemini ↗
+    </a>
+    <input id="apiKey" type="password" placeholder="Masukkan API Key">
+  </div>
+
+  <div class="card">
+    <h3>2. Upload Video</h3>
+    <input type="file" id="video" accept="video/*">
+    <button onclick="analyzeVideo()">Cari Hook Otomatis</button>
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h3>3. Pilihan Subtitle</h3>
+    <select id="subtitle">
+      <option>Karaoke</option>
+      <option>Per Kata</option>
+      <option>TikTok</option>
+      <option>Minimalis</option>
+      <option>Tebal</option>
+      <option>Warna-warni</option>
+    </select>
+    <div id="preview">CONTOH SUBTITLE Infinite clipps</div>
+  </div>
+</section>
+
+<section id="payment">
+  <h2>Pilih Pembayaran</h2>
+  <div class="card">
+    <h3>Infinite clipps Premium</h3>
+    <h1>Rp99.000</h1>
+
+    <select id="paymentMethod">
+      <option value="QRIS">QRIS</option>
+      <option value="DANA">DANA</option>
+      <option value="GOPAY">GoPay</option>
+    </select>
+
+    <input id="buyerName" placeholder="Nama pembeli">
+    <input id="buyerEmail" type="email" placeholder="Email pembeli">
+
+    <button onclick="payNow()">Bayar Sekarang →</button>
+    <p id="paymentStatus"></p>
+  </div>
+</section>
+
+<footer>
+  <h2>Infinite clipps</h2>
+  <p>AI Video Clipping Platform</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f7f9;
+  color: #171717;
+}
+
+header {
+  background: white;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+header h2 {
+  margin: 0;
+  color: #222;
+}
+
+header span {
+  color: #16a36b;
+  font-size: 12px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: white;
+}
+
+.hero h1 {
+  font-size: 38px;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: #e71950;
+}
+
+.btn, button {
+  display: inline-block;
+  background: #e71950;
+  color: white;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+section {
+  padding: 30px 18px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 17px;
+  margin: 15px 0;
+  box-shadow: 0 5px 20px #00000008;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 13px 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+}
+
+#preview {
+  background: #171717;
+  color: white;
+  padding: 35px 10px;
+  margin-top: 15px;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 12px;
+}
+
+footer {
+  background: #111;
+  color: white;
+  padding: 35px;
+  text-align: center;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+}
+
+const subtitle = document.getElementById("subtitle");
+const preview = document.getElementById("preview");
+
+subtitle.addEventListener("change", () => {
+  preview.textContent = subtitle.value.toUpperCase();
+});
+
+async function analyzeVideo() {
+  const key = document.getElementById("apiKey").value.trim();
+  const file = document.getElementById("video").files[0];
+  const result = document.getElementById("result");
+
+  if (!key) {
+    alert("Masukkan Gemini API Key!");
+    return;
+  }
+
+  if (!file) {
+    alert("Pilih video terlebih dahulu!");
+    return;
+  }
+
+  result.textContent =
+    "Untuk analisis asli, hubungkan backend Gemini dan FFmpeg.";
+}
+
+async function payNow() {
+  const name = document.getElementById("buyerName").value;
+  const email = document.getElementById("buyerEmail").value;
+  const method = document.getElementById("paymentMethod").value;
+  const status = document.getElementById("paymentStatus");
+
+  if (!name || !email) {
+    alert("Isi nama dan email!");
+    return;
+  }
+
+  status.textContent = "Menghubungkan ke payment gateway...";
+
+  try {
+    const response = await fetch("/api/create-payment", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        productId: "clipprovit-basic",
+        customer: { name, email },
+        method
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error);
+    }
+
+    window.location.href = data.checkoutUrl;
+
+  } catch (error) {
+    status.textContent =
+      "Pembayaran belum aktif. Payment gateway perlu dikonfigurasi.";
+  }
+}
